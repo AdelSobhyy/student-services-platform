@@ -44,7 +44,35 @@ Open <http://localhost:8080> for the frontend. The services are also published o
 
 Stop the stack with `docker compose down`. Add `--volumes` only when you intentionally want to delete demo data.
 
-## Functional coverage
+## Project documentation and deployment
+
+- [Service API contract](docs/service-api.md): endpoints for all eight services.
+- [Docker, CI and operations](docs/devops.md): configuration, health checks, GHCR publishing, Jenkins and SonarQube.
+- [AWS EC2 deployment](docs/aws-deployment.md): production Compose, approval stage and image rollback.
+- [Kubernetes / Minikube](k8s/README.md): deployment, scaling and rollout commands.
+- [Prometheus and Grafana monitoring](PM3-MONITORING.md): readiness probes, response times, dashboards and alerts.
+- [Testing results and coverage](docs/testing-results.md) and [test-case mapping](docs/testing-matrix.md): recorded evidence and links to tests.
+
+The service coverage workflow (`.github/workflows/tests.yml`) runs the current Node test suites and uploads HTML coverage reports for each service. Container build/smoke/publish and Java quality checks run in separate workflows. On `main`, the container workflow also defines an EC2 deployment job using the `production` environment; required reviewers must be configured in GitHub for manual approval.
+
+Start the app with monitoring:
+
+```sh
+docker compose -f compose.yaml -f compose.monitoring.yaml up -d --build
+```
+
+Open the app at <http://localhost:8080>, Grafana at <http://localhost:3000> (initial login `admin` / `admin`), and Prometheus at <http://localhost:9090>. Monitoring measures service readiness and HTTP probe duration. See the monitoring guide for the alert demonstration and evidence checklist.
+
+Database initialization SQL runs only on empty volumes. When using an older checkout's databases, schema mismatches can prevent startup or API requests. Preserve those volumes and start a separate Compose project with fresh databases after stopping the previous stack:
+
+```sh
+docker compose stop
+docker compose -p student-services-platform-current -f compose.yaml -f compose.monitoring.yaml up -d --build
+```
+
+Use the same project name and Compose files for subsequent `ps`, `logs`, `stop` and `down` commands. Existing data is not migrated automatically; `down --volumes` deletes the selected project's database and monitoring data.
+
+## Functional requirements
 
 | Requirements | Implemented features |
 | --- | --- |
