@@ -390,10 +390,10 @@
         var networkError = new ApiError(
           0,
           'Cannot reach the ' +
-            service +
-            ' service at ' +
-            base +
-            '. Make sure the service is running and reachable from this browser.',
+          service +
+          ' service at ' +
+          base +
+          '. Make sure the service is running and reachable from this browser.',
         );
         networkError.service = service;
         networkError.url = url;
@@ -403,11 +403,11 @@
         var contentType = response.headers.get('content-type') || '';
         var parse = contentType.indexOf('application/json') >= 0
           ? response.json().catch(function () {
-              return null;
-            })
+            return null;
+          })
           : response.text().catch(function () {
-              return '';
-            });
+            return '';
+          });
 
         return parse.then(function (payload) {
           if (response.status === 401 && state.token) {
@@ -1377,12 +1377,12 @@
       '</div>' +
       (state.authNotice
         ? '<div class="notice notice-' +
-          (state.authNotice.type === 'success' ? 'success' : 'warning') +
-          ' auth-notice" role="status">' +
-          icon(state.authNotice.type === 'success' ? 'check' : 'alert') +
-          '<div>' +
-          esc(state.authNotice.text) +
-          '</div></div>'
+        (state.authNotice.type === 'success' ? 'success' : 'warning') +
+        ' auth-notice" role="status">' +
+        icon(state.authNotice.type === 'success' ? 'check' : 'alert') +
+        '<div>' +
+        esc(state.authNotice.text) +
+        '</div></div>'
         : '') +
       authFormHtml(state.authTab) +
       '<p class="auth-footnote">Use your university credentials or register a new student account.</p></div></section></main>';
@@ -1456,8 +1456,8 @@
           'Announcements',
           announcements.length
             ? '<div class="stack-sm">' + announcements.slice(0, 5).map(function (item) {
-                return '<article class="message"><div class="message-head"><strong>' + esc(item.title) + '</strong><span class="small">' + esc(formatDate(item.createdAt)) + '</span></div><p class="small">' + esc(stripHtml(item.body)) + '</p></article>';
-              }).join('') + '</div>'
+              return '<article class="message"><div class="message-head"><strong>' + esc(item.title) + '</strong><span class="small">' + esc(formatDate(item.createdAt)) + '</span></div><p class="small">' + esc(stripHtml(item.body)) + '</p></article>';
+            }).join('') + '</div>'
             : emptyState('No announcements', 'Campus news will appear here.', 'bell'),
           { subtitle: 'From the administration', foot: '<a href="#/settings">See all notices →</a>' }
         ) +
@@ -1480,16 +1480,16 @@
         var activity = results[1].status === 'fulfilled' ? listOf(results[1].value, 'items') : [];
         var form = profile
           ? '<form class="form-grid" data-form="update-profile">' +
-            '<div class="field"><label for="profile-name">Full name</label><input class="input" id="profile-name" name="name" value="' + esc(profile.name) + '" required /></div>' +
-            '<div class="field"><label for="profile-email">Email address</label><input class="input" id="profile-email" name="email" type="email" value="' + esc(profile.email) + '" required /></div>' +
-            '<div class="form-actions"><button class="btn btn-primary" type="submit">Save changes</button></div></form>'
+          '<div class="field"><label for="profile-name">Full name</label><input class="input" id="profile-name" name="name" value="' + esc(profile.name) + '" required /></div>' +
+          '<div class="field"><label for="profile-email">Email address</label><input class="input" id="profile-email" name="email" type="email" value="' + esc(profile.email) + '" required /></div>' +
+          '<div class="form-actions"><button class="btn btn-primary" type="submit">Save changes</button></div></form>'
           : errorPanel(results[0].reason);
 
         var resetForm = profile
           ? '<form class="form-grid" data-form="profile-reset-password" data-email="' + esc(profile.email) + '">' +
-            '<div class="field"><label for="profile-new-password">New password</label><input class="input" id="profile-new-password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required /></div>' +
-            '<div class="field"><label for="profile-confirm-password">Confirm new password</label><input class="input" id="profile-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Re-enter new password" required /></div>' +
-            '<div class="form-actions"><button class="btn btn-primary" type="submit">Reset password</button></div></form>'
+          '<div class="field"><label for="profile-new-password">New password</label><input class="input" id="profile-new-password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required /></div>' +
+          '<div class="field"><label for="profile-confirm-password">Confirm new password</label><input class="input" id="profile-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Re-enter new password" required /></div>' +
+          '<div class="form-actions"><button class="btn btn-primary" type="submit">Reset password</button></div></form>'
           : '';
 
         return (
@@ -1603,8 +1603,8 @@
         panelResult(results[1], 'Residence halls', function () {
           return buildings.length
             ? '<div class="stack-sm">' + buildings.map(function (building) {
-                return '<div class="spread"><div><strong>' + esc(building.name) + '</strong><div class="small">' + esc(building.address || 'Campus') + '</div></div>' + badge((building.roomCount || 0) + ' rooms') + '</div>';
-              }).join('') + '</div>'
+              return '<div class="spread"><div><strong>' + esc(building.name) + '</strong><div class="small">' + esc(building.address || 'Campus') + '</div></div>' + badge((building.roomCount || 0) + ' rooms') + '</div>';
+            }).join('') + '</div>'
             : emptyState('No buildings', 'Administrators can add residence halls.', 'bed');
         }, 'Campus accommodation buildings') +
         '</div>'
@@ -1652,8 +1652,8 @@
         '<div><h3>Reviews</h3>' +
         (reviews.length
           ? '<div class="stack-sm">' + reviews.map(function (review) {
-              return '<article class="message"><div class="message-head"><strong>' + renderStars(review.rating) + '</strong><span class="small">' + esc(formatDate(review.createdAt)) + '</span></div><p class="small">' + esc(review.comment || 'No comment') + '</p></article>';
-            }).join('') + '</div>'
+            return '<article class="message"><div class="message-head"><strong>' + renderStars(review.rating) + '</strong><span class="small">' + esc(formatDate(review.createdAt)) + '</span></div><p class="small">' + esc(review.comment || 'No comment') + '</p></article>';
+          }).join('') + '</div>'
           : emptyState('No reviews', 'Be the first to review this room.', 'info')) +
         '</div></div>';
       openModal({ title: room.name, subtitle: room.buildingName || 'Campus residence', body: body, size: 'lg' });
@@ -1853,9 +1853,9 @@
         panel('My memberships', results[1].status === 'fulfilled' ? (membershipRows.length ? table(['Club', 'Category', 'Status', 'Joined', 'Action'], membershipRows) : emptyState('No memberships', 'Join a club to see it here.', 'users')) : errorPanel(results[1].reason)) +
         '</div></div>' +
         panel('Upcoming events for my clubs', results[2].status === 'fulfilled' ? (events.length ? '<div class="grid grid-3">' + events.map(function (event) {
-              state.data.eventsById[event.id] = event;
-              return eventCard(event, canManageClub({ id: event.clubId }));
-            }).join('') + '</div>' : emptyState('No upcoming events', 'Join a club and check back for scheduled events.', 'calendar')) : errorPanel(results[2].reason), {
+          state.data.eventsById[event.id] = event;
+          return eventCard(event, canManageClub({ id: event.clubId }));
+        }).join('') + '</div>' : emptyState('No upcoming events', 'Join a club and check back for scheduled events.', 'calendar')) : errorPanel(results[2].reason), {
           subtitle: 'Events from clubs you belong to',
           actions: '<button class="btn btn-sm" type="button" data-action="retry">' + icon('refresh', 'icon-sm') + ' Refresh</button>',
         })
@@ -1888,12 +1888,12 @@
         '</div>' +
         (manage && club.status === 'APPROVED'
           ? '<details class="panel"><summary>Add a club event</summary><div class="details-body"><form class="form-grid" data-form="add-event">' +
-            '<input type="hidden" name="clubId" value="' + esc(club.id) + '" />' +
-            '<div class="field"><label for="event-title">Title</label><input class="input" id="event-title" name="title" required /></div>' +
-            '<div class="field"><label for="event-start">Starts at</label><input class="input" id="event-start" name="startsAt" type="datetime-local" required /></div>' +
-            '<div class="field"><label for="event-end">Ends at <span class="optional">(optional)</span></label><input class="input" id="event-end" name="endsAt" type="datetime-local" /></div>' +
-            '<div class="field"><label for="event-description">Description</label><input class="input" id="event-description" name="description" /></div>' +
-            '<div class="form-actions span-2"><button class="btn btn-primary" type="submit">Create event</button></div></form></div></details>'
+          '<input type="hidden" name="clubId" value="' + esc(club.id) + '" />' +
+          '<div class="field"><label for="event-title">Title</label><input class="input" id="event-title" name="title" required /></div>' +
+          '<div class="field"><label for="event-start">Starts at</label><input class="input" id="event-start" name="startsAt" type="datetime-local" required /></div>' +
+          '<div class="field"><label for="event-end">Ends at <span class="optional">(optional)</span></label><input class="input" id="event-end" name="endsAt" type="datetime-local" /></div>' +
+          '<div class="field"><label for="event-description">Description</label><input class="input" id="event-description" name="description" /></div>' +
+          '<div class="form-actions span-2"><button class="btn btn-primary" type="submit">Create event</button></div></form></div></details>'
           : '') +
         '<div><h3>Events</h3>' + (events.length ? '<div class="stack-sm">' + events.map(function (event) {
           state.data.eventsById[event.id] = event;
@@ -2241,10 +2241,10 @@
           (refunds.length ? '<div><h3>Refund requests</h3><div class="stack-sm">' + refunds.map(function (refund) { return '<div class="spread"><span>' + formatMoney(refund.amount) + '</span>' + badge(refund.status) + '</div>'; }).join('') + '</div></div>' : '') +
           (payment.status === 'PAID'
             ? '<details class="panel"><summary>Request a refund</summary><div class="details-body"><form class="form-grid" data-form="request-refund">' +
-              '<input type="hidden" name="paymentId" value="' + esc(payment.id) + '" />' +
-              '<div class="field span-2"><label for="refund-amount">Amount <span class="optional">(blank for full refund)</span></label><input class="input" id="refund-amount" name="amount" type="number" min="0.01" step="0.01" /></div>' +
-              '<div class="field span-2"><label for="refund-reason">Reason</label><textarea class="textarea" id="refund-reason" name="reason" required></textarea></div>' +
-              '<div class="form-actions span-2"><button class="btn btn-primary" type="submit">Submit request</button></div></form></div></details>'
+            '<input type="hidden" name="paymentId" value="' + esc(payment.id) + '" />' +
+            '<div class="field span-2"><label for="refund-amount">Amount <span class="optional">(blank for full refund)</span></label><input class="input" id="refund-amount" name="amount" type="number" min="0.01" step="0.01" /></div>' +
+            '<div class="field span-2"><label for="refund-reason">Reason</label><textarea class="textarea" id="refund-reason" name="reason" required></textarea></div>' +
+            '<div class="form-actions span-2"><button class="btn btn-primary" type="submit">Submit request</button></div></form></div></details>'
             : '') +
           '</div>';
         openModal({ title: 'Payment details', body: body, size: 'lg' });
@@ -2345,20 +2345,20 @@
           '<div class="message-thread">' +
           (messages.length
             ? messages.map(function (message) {
-                return '<article class="message"><div class="message-head"><strong>' + esc(userLabel({ name: humanize(message.authorRole || 'Student') })) + '</strong><span class="small">' + esc(formatDate(message.createdAt)) + '</span></div><p class="small">' + esc(message.body) + '</p></article>';
-              }).join('')
+              return '<article class="message"><div class="message-head"><strong>' + esc(userLabel({ name: humanize(message.authorRole || 'Student') })) + '</strong><span class="small">' + esc(formatDate(message.createdAt)) + '</span></div><p class="small">' + esc(message.body) + '</p></article>';
+            }).join('')
             : '<p class="muted small">No replies yet.</p>') +
           '</div>' +
           (isAdmin()
             ? '<form class="form-grid" data-form="respond-ticket">' +
-              '<input type="hidden" name="id" value="' + esc(ticket.id) + '" />' +
-              '<div class="field span-2"><label for="response-body">Reply</label><textarea class="textarea" id="response-body" name="body" required></textarea></div>' +
-              '<div class="field"><label for="response-status">Status</label><select class="select" id="response-status" name="status">' + options(['IN_PROGRESS', 'RESOLVED'], ticket.status) + '</select></div>' +
-              '<div class="form-actions"><button class="btn btn-primary" type="submit">Send reply</button>' +
-              (String(ticket.status).toUpperCase() !== 'RESOLVED'
-                ? '<button class="btn" type="button" data-action="resolve-ticket" data-id="' + esc(ticket.id) + '">Resolve without reply</button>'
-                : '') +
-              '</div></form>'
+            '<input type="hidden" name="id" value="' + esc(ticket.id) + '" />' +
+            '<div class="field span-2"><label for="response-body">Reply</label><textarea class="textarea" id="response-body" name="body" required></textarea></div>' +
+            '<div class="field"><label for="response-status">Status</label><select class="select" id="response-status" name="status">' + options(['IN_PROGRESS', 'RESOLVED'], ticket.status) + '</select></div>' +
+            '<div class="form-actions"><button class="btn btn-primary" type="submit">Send reply</button>' +
+            (String(ticket.status).toUpperCase() !== 'RESOLVED'
+              ? '<button class="btn" type="button" data-action="resolve-ticket" data-id="' + esc(ticket.id) + '">Resolve without reply</button>'
+              : '') +
+            '</div></form>'
             : '') +
           '</div>';
         openModal({ title: ticket.subject || 'Support ticket', body: body, size: 'lg' });
