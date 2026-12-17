@@ -1,0 +1,6 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: student-services
+  labels:
+    app.kubernetes.io/part-of: student-services-platform

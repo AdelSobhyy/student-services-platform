@@ -1,0 +1,29 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: student-services
+resources:
+  - k8s/namespace.yaml
+  - k8s/secrets.yaml
+  - k8s/configmaps.yaml
+  - k8s/databases.yaml
+  - k8s/services.yaml
+  - k8s/frontend.yaml
+configMapGenerator:
+  - name: user-db-init
+    files: [init.sql=services/user-service/db/init.sql]
+  - name: accommodation-db-init
+    files: [init.sql=services/accommodation-service/db/init.sql]
+  - name: transport-db-init
+    files: [init.sql=services/transport-service/db/init.sql]
+  - name: club-db-init
+    files: [init.sql=services/club-service/db/init.sql]
+  - name: dining-db-init
+    files: [init.sql=services/dining-service/db/init.sql]
+  - name: communication-db-init
+    files: [init.sql=services/communication-service/db/init.sql]
+  - name: library-db-init
+    files: [init.sql=services/library-service/db/init.sql]
+  - name: payment-db-init
+    files: [init.sql=services/payment-service/db/init.sql]
+generatorOptions:
+  disableNameSuffixHash: true

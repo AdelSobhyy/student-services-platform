@@ -1,0 +1,232 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: user-service, namespace: student-services}
+spec:
+  replicas: 1
+  strategy: {type: RollingUpdate, rollingUpdate: {maxSurge: 1, maxUnavailable: 0}}
+  selector: {matchLabels: {app: user-service}}
+  template:
+    metadata: {labels: {app: user-service}}
+    spec:
+      containers:
+        - name: user-service
+          image: ssp-user:v1
+          imagePullPolicy: IfNotPresent
+          envFrom: [{configMapRef: {name: ssp-service-urls}}]
+          env:
+            - {name: AUTH_SECRET, valueFrom: {secretKeyRef: {name: ssp-secrets, key: AUTH_SECRET}}}
+            - {name: SERVICE_TOKEN, valueFrom: {secretKeyRef: {name: ssp-secrets, key: SERVICE_TOKEN}}}
+            - {name: DATABASE_URL, valueFrom: {secretKeyRef: {name: ssp-secrets, key: USER_DATABASE_URL}}}
+          ports: [{name: http, containerPort: 3000}]
+          resources: {requests: {cpu: 50m, memory: 96Mi}, limits: {cpu: 300m, memory: 256Mi}}
+          livenessProbe: {httpGet: {path: /health, port: http}, initialDelaySeconds: 15, periodSeconds: 10, timeoutSeconds: 3, failureThreshold: 5}
+          readinessProbe: {httpGet: {path: /ready, port: http}, initialDelaySeconds: 10, periodSeconds: 5, timeoutSeconds: 3, failureThreshold: 6}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: user-service, namespace: student-services}
+spec: {type: ClusterIP, selector: {app: user-service}, ports: [{name: http, port: 3000, targetPort: http}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: accommodation-service, namespace: student-services}
+spec:
+  replicas: 1
+  strategy: {type: RollingUpdate, rollingUpdate: {maxSurge: 1, maxUnavailable: 0}}
+  selector: {matchLabels: {app: accommodation-service}}
+  template:
+    metadata: {labels: {app: accommodation-service}}
+    spec:
+      containers:
+        - name: accommodation-service
+          image: ssp-accommodation:v1
+          imagePullPolicy: IfNotPresent
+          envFrom: [{configMapRef: {name: ssp-service-urls}}]
+          env:
+            - {name: AUTH_SECRET, valueFrom: {secretKeyRef: {name: ssp-secrets, key: AUTH_SECRET}}}
+            - {name: SERVICE_TOKEN, valueFrom: {secretKeyRef: {name: ssp-secrets, key: SERVICE_TOKEN}}}
+            - {name: DATABASE_URL, valueFrom: {secretKeyRef: {name: ssp-secrets, key: ACCOMMODATION_DATABASE_URL}}}
+          ports: [{name: http, containerPort: 3000}]
+          resources: {requests: {cpu: 50m, memory: 96Mi}, limits: {cpu: 300m, memory: 256Mi}}
+          livenessProbe: {httpGet: {path: /health, port: http}, initialDelaySeconds: 15, periodSeconds: 10, timeoutSeconds: 3, failureThreshold: 5}
+          readinessProbe: {httpGet: {path: /ready, port: http}, initialDelaySeconds: 10, periodSeconds: 5, timeoutSeconds: 3, failureThreshold: 6}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: accommodation-service, namespace: student-services}
+spec: {type: ClusterIP, selector: {app: accommodation-service}, ports: [{name: http, port: 3000, targetPort: http}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: transport-service, namespace: student-services}
+spec:
+  replicas: 1
+  strategy: {type: RollingUpdate, rollingUpdate: {maxSurge: 1, maxUnavailable: 0}}
+  selector: {matchLabels: {app: transport-service}}
+  template:
+    metadata: {labels: {app: transport-service}}
+    spec:
+      containers:
+        - name: transport-service
+          image: ssp-transport:v1
+          imagePullPolicy: IfNotPresent
+          envFrom: [{configMapRef: {name: ssp-service-urls}}]
+          env:
+            - {name: AUTH_SECRET, valueFrom: {secretKeyRef: {name: ssp-secrets, key: AUTH_SECRET}}}
+            - {name: SERVICE_TOKEN, valueFrom: {secretKeyRef: {name: ssp-secrets, key: SERVICE_TOKEN}}}
+            - {name: DATABASE_URL, valueFrom: {secretKeyRef: {name: ssp-secrets, key: TRANSPORT_DATABASE_URL}}}
+          ports: [{name: http, containerPort: 3000}]
+          resources: {requests: {cpu: 50m, memory: 96Mi}, limits: {cpu: 300m, memory: 256Mi}}
+          livenessProbe: {httpGet: {path: /health, port: http}, initialDelaySeconds: 15, periodSeconds: 10, timeoutSeconds: 3, failureThreshold: 5}
+          readinessProbe: {httpGet: {path: /ready, port: http}, initialDelaySeconds: 10, periodSeconds: 5, timeoutSeconds: 3, failureThreshold: 6}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: transport-service, namespace: student-services}
+spec: {type: ClusterIP, selector: {app: transport-service}, ports: [{name: http, port: 3000, targetPort: http}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: club-service, namespace: student-services}
+spec:
+  replicas: 1
+  strategy: {type: RollingUpdate, rollingUpdate: {maxSurge: 1, maxUnavailable: 0}}
+  selector: {matchLabels: {app: club-service}}
+  template:
+    metadata: {labels: {app: club-service}}
+    spec:
+      containers:
+        - name: club-service
+          image: ssp-club:v1
+          imagePullPolicy: IfNotPresent
+          envFrom: [{configMapRef: {name: ssp-service-urls}}]
+          env:
+            - {name: AUTH_SECRET, valueFrom: {secretKeyRef: {name: ssp-secrets, key: AUTH_SECRET}}}
+            - {name: SERVICE_TOKEN, valueFrom: {secretKeyRef: {name: ssp-secrets, key: SERVICE_TOKEN}}}
+            - {name: DATABASE_URL, valueFrom: {secretKeyRef: {name: ssp-secrets, key: CLUB_DATABASE_URL}}}
+          ports: [{name: http, containerPort: 3000}]
+          resources: {requests: {cpu: 50m, memory: 96Mi}, limits: {cpu: 300m, memory: 256Mi}}
+          livenessProbe: {httpGet: {path: /health, port: http}, initialDelaySeconds: 15, periodSeconds: 10, timeoutSeconds: 3, failureThreshold: 5}
+          readinessProbe: {httpGet: {path: /ready, port: http}, initialDelaySeconds: 10, periodSeconds: 5, timeoutSeconds: 3, failureThreshold: 6}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: club-service, namespace: student-services}
+spec: {type: ClusterIP, selector: {app: club-service}, ports: [{name: http, port: 3000, targetPort: http}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: dining-service, namespace: student-services}
+spec:
+  replicas: 1
+  strategy: {type: RollingUpdate, rollingUpdate: {maxSurge: 1, maxUnavailable: 0}}
+  selector: {matchLabels: {app: dining-service}}
+  template:
+    metadata: {labels: {app: dining-service}}
+    spec:
+      containers:
+        - name: dining-service
+          image: ssp-dining:v1
+          imagePullPolicy: IfNotPresent
+          envFrom: [{configMapRef: {name: ssp-service-urls}}]
+          env:
+            - {name: AUTH_SECRET, valueFrom: {secretKeyRef: {name: ssp-secrets, key: AUTH_SECRET}}}
+            - {name: SERVICE_TOKEN, valueFrom: {secretKeyRef: {name: ssp-secrets, key: SERVICE_TOKEN}}}
+            - {name: DATABASE_URL, valueFrom: {secretKeyRef: {name: ssp-secrets, key: DINING_DATABASE_URL}}}
+          ports: [{name: http, containerPort: 3000}]
+          resources: {requests: {cpu: 50m, memory: 96Mi}, limits: {cpu: 300m, memory: 256Mi}}
+          livenessProbe: {httpGet: {path: /health, port: http}, initialDelaySeconds: 15, periodSeconds: 10, timeoutSeconds: 3, failureThreshold: 5}
+          readinessProbe: {httpGet: {path: /ready, port: http}, initialDelaySeconds: 10, periodSeconds: 5, timeoutSeconds: 3, failureThreshold: 6}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: dining-service, namespace: student-services}
+spec: {type: ClusterIP, selector: {app: dining-service}, ports: [{name: http, port: 3000, targetPort: http}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: communication-service, namespace: student-services}
+spec:
+  replicas: 1
+  strategy: {type: RollingUpdate, rollingUpdate: {maxSurge: 1, maxUnavailable: 0}}
+  selector: {matchLabels: {app: communication-service}}
+  template:
+    metadata: {labels: {app: communication-service}}
+    spec:
+      containers:
+        - name: communication-service
+          image: ssp-communication:v1
+          imagePullPolicy: IfNotPresent
+          envFrom: [{configMapRef: {name: ssp-service-urls}}]
+          env:
+            - {name: AUTH_SECRET, valueFrom: {secretKeyRef: {name: ssp-secrets, key: AUTH_SECRET}}}
+            - {name: SERVICE_TOKEN, valueFrom: {secretKeyRef: {name: ssp-secrets, key: SERVICE_TOKEN}}}
+            - {name: DATABASE_URL, valueFrom: {secretKeyRef: {name: ssp-secrets, key: COMMUNICATION_DATABASE_URL}}}
+          ports: [{name: http, containerPort: 3000}]
+          resources: {requests: {cpu: 50m, memory: 96Mi}, limits: {cpu: 300m, memory: 256Mi}}
+          livenessProbe: {httpGet: {path: /health, port: http}, initialDelaySeconds: 15, periodSeconds: 10, timeoutSeconds: 3, failureThreshold: 5}
+          readinessProbe: {httpGet: {path: /ready, port: http}, initialDelaySeconds: 10, periodSeconds: 5, timeoutSeconds: 3, failureThreshold: 6}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: communication-service, namespace: student-services}
+spec: {type: ClusterIP, selector: {app: communication-service}, ports: [{name: http, port: 3000, targetPort: http}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: library-service, namespace: student-services}
+spec:
+  replicas: 1
+  strategy: {type: RollingUpdate, rollingUpdate: {maxSurge: 1, maxUnavailable: 0}}
+  selector: {matchLabels: {app: library-service}}
+  template:
+    metadata: {labels: {app: library-service}}
+    spec:
+      containers:
+        - name: library-service
+          image: ssp-library:v1
+          imagePullPolicy: IfNotPresent
+          envFrom: [{configMapRef: {name: ssp-service-urls}}]
+          env:
+            - {name: AUTH_SECRET, valueFrom: {secretKeyRef: {name: ssp-secrets, key: AUTH_SECRET}}}
+            - {name: SERVICE_TOKEN, valueFrom: {secretKeyRef: {name: ssp-secrets, key: SERVICE_TOKEN}}}
+            - {name: DATABASE_URL, valueFrom: {secretKeyRef: {name: ssp-secrets, key: LIBRARY_DATABASE_URL}}}
+          ports: [{name: http, containerPort: 3000}]
+          resources: {requests: {cpu: 50m, memory: 96Mi}, limits: {cpu: 300m, memory: 256Mi}}
+          livenessProbe: {httpGet: {path: /health, port: http}, initialDelaySeconds: 15, periodSeconds: 10, timeoutSeconds: 3, failureThreshold: 5}
+          readinessProbe: {httpGet: {path: /ready, port: http}, initialDelaySeconds: 10, periodSeconds: 5, timeoutSeconds: 3, failureThreshold: 6}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: library-service, namespace: student-services}
+spec: {type: ClusterIP, selector: {app: library-service}, ports: [{name: http, port: 3000, targetPort: http}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: payment-service, namespace: student-services}
+spec:
+  replicas: 1
+  strategy: {type: RollingUpdate, rollingUpdate: {maxSurge: 1, maxUnavailable: 0}}
+  selector: {matchLabels: {app: payment-service}}
+  template:
+    metadata: {labels: {app: payment-service}}
+    spec:
+      containers:
+        - name: payment-service
+          image: ssp-payment:v1
+          imagePullPolicy: IfNotPresent
+          envFrom: [{configMapRef: {name: ssp-service-urls}}]
+          env:
+            - {name: AUTH_SECRET, valueFrom: {secretKeyRef: {name: ssp-secrets, key: AUTH_SECRET}}}
+            - {name: SERVICE_TOKEN, valueFrom: {secretKeyRef: {name: ssp-secrets, key: SERVICE_TOKEN}}}
+            - {name: DATABASE_URL, valueFrom: {secretKeyRef: {name: ssp-secrets, key: PAYMENT_DATABASE_URL}}}
+          ports: [{name: http, containerPort: 3000}]
+          resources: {requests: {cpu: 50m, memory: 96Mi}, limits: {cpu: 300m, memory: 256Mi}}
+          livenessProbe: {httpGet: {path: /health, port: http}, initialDelaySeconds: 15, periodSeconds: 10, timeoutSeconds: 3, failureThreshold: 5}
+          readinessProbe: {httpGet: {path: /ready, port: http}, initialDelaySeconds: 10, periodSeconds: 5, timeoutSeconds: 3, failureThreshold: 6}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: payment-service, namespace: student-services}
+spec: {type: ClusterIP, selector: {app: payment-service}, ports: [{name: http, port: 3000, targetPort: http}]}
+

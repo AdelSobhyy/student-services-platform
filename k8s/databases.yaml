@@ -1,0 +1,208 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: user-db, namespace: student-services}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: user-db}}
+  template:
+    metadata: {labels: {app: user-db}}
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:17-alpine
+          env:
+            - {name: POSTGRES_DB, value: user}
+            - {name: POSTGRES_USER, value: user}
+            - {name: POSTGRES_PASSWORD, valueFrom: {secretKeyRef: {name: ssp-secrets, key: POSTGRES_PASSWORD}}}
+          ports: [{name: postgres, containerPort: 5432}]
+          volumeMounts: [{name: init, mountPath: /docker-entrypoint-initdb.d/001-init.sql, subPath: init.sql}]
+          readinessProbe: {exec: {command: [pg_isready, -h, 127.0.0.1, -U, user, -d, user]}, periodSeconds: 5, timeoutSeconds: 3}
+          livenessProbe: {exec: {command: [pg_isready, -h, 127.0.0.1, -U, user, -d, user]}, initialDelaySeconds: 15, periodSeconds: 10, timeoutSeconds: 3}
+      volumes: [{name: init, configMap: {name: user-db-init}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: user-db, namespace: student-services}
+spec: {type: ClusterIP, selector: {app: user-db}, ports: [{name: postgres, port: 5432, targetPort: 5432}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: accommodation-db, namespace: student-services}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: accommodation-db}}
+  template:
+    metadata: {labels: {app: accommodation-db}}
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:17-alpine
+          env:
+            - {name: POSTGRES_DB, value: accommodation}
+            - {name: POSTGRES_USER, value: accommodation}
+            - {name: POSTGRES_PASSWORD, valueFrom: {secretKeyRef: {name: ssp-secrets, key: POSTGRES_PASSWORD}}}
+          volumeMounts: [{name: init, mountPath: /docker-entrypoint-initdb.d/001-init.sql, subPath: init.sql}]
+          readinessProbe: {exec: {command: [pg_isready, -h, 127.0.0.1, -U, accommodation, -d, accommodation]}, periodSeconds: 5, timeoutSeconds: 3}
+          livenessProbe: {exec: {command: [pg_isready, -h, 127.0.0.1, -U, accommodation, -d, accommodation]}, initialDelaySeconds: 15, periodSeconds: 10, timeoutSeconds: 3}
+      volumes: [{name: init, configMap: {name: accommodation-db-init}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: accommodation-db, namespace: student-services}
+spec: {type: ClusterIP, selector: {app: accommodation-db}, ports: [{port: 5432, targetPort: 5432}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: transport-db, namespace: student-services}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: transport-db}}
+  template:
+    metadata: {labels: {app: transport-db}}
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:17-alpine
+          env:
+            - {name: POSTGRES_DB, value: transport}
+            - {name: POSTGRES_USER, value: transport}
+            - {name: POSTGRES_PASSWORD, valueFrom: {secretKeyRef: {name: ssp-secrets, key: POSTGRES_PASSWORD}}}
+          volumeMounts: [{name: init, mountPath: /docker-entrypoint-initdb.d/001-init.sql, subPath: init.sql}]
+          readinessProbe: {exec: {command: [pg_isready, -h, 127.0.0.1, -U, transport, -d, transport]}, periodSeconds: 5, timeoutSeconds: 3}
+          livenessProbe: {exec: {command: [pg_isready, -h, 127.0.0.1, -U, transport, -d, transport]}, initialDelaySeconds: 15, periodSeconds: 10, timeoutSeconds: 3}
+      volumes: [{name: init, configMap: {name: transport-db-init}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: transport-db, namespace: student-services}
+spec: {type: ClusterIP, selector: {app: transport-db}, ports: [{port: 5432, targetPort: 5432}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: club-db, namespace: student-services}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: club-db}}
+  template:
+    metadata: {labels: {app: club-db}}
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:17-alpine
+          env:
+            - {name: POSTGRES_DB, value: club}
+            - {name: POSTGRES_USER, value: club}
+            - {name: POSTGRES_PASSWORD, valueFrom: {secretKeyRef: {name: ssp-secrets, key: POSTGRES_PASSWORD}}}
+          volumeMounts: [{name: init, mountPath: /docker-entrypoint-initdb.d/001-init.sql, subPath: init.sql}]
+          readinessProbe: {exec: {command: [pg_isready, -h, 127.0.0.1, -U, club, -d, club]}, periodSeconds: 5, timeoutSeconds: 3}
+          livenessProbe: {exec: {command: [pg_isready, -h, 127.0.0.1, -U, club, -d, club]}, initialDelaySeconds: 15, periodSeconds: 10, timeoutSeconds: 3}
+      volumes: [{name: init, configMap: {name: club-db-init}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: club-db, namespace: student-services}
+spec: {type: ClusterIP, selector: {app: club-db}, ports: [{port: 5432, targetPort: 5432}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: dining-db, namespace: student-services}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: dining-db}}
+  template:
+    metadata: {labels: {app: dining-db}}
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:17-alpine
+          env:
+            - {name: POSTGRES_DB, value: dining}
+            - {name: POSTGRES_USER, value: dining}
+            - {name: POSTGRES_PASSWORD, valueFrom: {secretKeyRef: {name: ssp-secrets, key: POSTGRES_PASSWORD}}}
+          volumeMounts: [{name: init, mountPath: /docker-entrypoint-initdb.d/001-init.sql, subPath: init.sql}]
+          readinessProbe: {exec: {command: [pg_isready, -h, 127.0.0.1, -U, dining, -d, dining]}, periodSeconds: 5, timeoutSeconds: 3}
+          livenessProbe: {exec: {command: [pg_isready, -h, 127.0.0.1, -U, dining, -d, dining]}, initialDelaySeconds: 15, periodSeconds: 10, timeoutSeconds: 3}
+      volumes: [{name: init, configMap: {name: dining-db-init}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: dining-db, namespace: student-services}
+spec: {type: ClusterIP, selector: {app: dining-db}, ports: [{port: 5432, targetPort: 5432}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: communication-db, namespace: student-services}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: communication-db}}
+  template:
+    metadata: {labels: {app: communication-db}}
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:17-alpine
+          env:
+            - {name: POSTGRES_DB, value: communication}
+            - {name: POSTGRES_USER, value: communication}
+            - {name: POSTGRES_PASSWORD, valueFrom: {secretKeyRef: {name: ssp-secrets, key: POSTGRES_PASSWORD}}}
+          volumeMounts: [{name: init, mountPath: /docker-entrypoint-initdb.d/001-init.sql, subPath: init.sql}]
+          readinessProbe: {exec: {command: [pg_isready, -h, 127.0.0.1, -U, communication, -d, communication]}, periodSeconds: 5, timeoutSeconds: 3}
+          livenessProbe: {exec: {command: [pg_isready, -h, 127.0.0.1, -U, communication, -d, communication]}, initialDelaySeconds: 15, periodSeconds: 10, timeoutSeconds: 3}
+      volumes: [{name: init, configMap: {name: communication-db-init}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: communication-db, namespace: student-services}
+spec: {type: ClusterIP, selector: {app: communication-db}, ports: [{port: 5432, targetPort: 5432}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: library-db, namespace: student-services}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: library-db}}
+  template:
+    metadata: {labels: {app: library-db}}
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:17-alpine
+          env:
+            - {name: POSTGRES_DB, value: library}
+            - {name: POSTGRES_USER, value: library}
+            - {name: POSTGRES_PASSWORD, valueFrom: {secretKeyRef: {name: ssp-secrets, key: POSTGRES_PASSWORD}}}
+          volumeMounts: [{name: init, mountPath: /docker-entrypoint-initdb.d/001-init.sql, subPath: init.sql}]
+          readinessProbe: {exec: {command: [pg_isready, -h, 127.0.0.1, -U, library, -d, library]}, periodSeconds: 5, timeoutSeconds: 3}
+          livenessProbe: {exec: {command: [pg_isready, -h, 127.0.0.1, -U, library, -d, library]}, initialDelaySeconds: 15, periodSeconds: 10, timeoutSeconds: 3}
+      volumes: [{name: init, configMap: {name: library-db-init}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: library-db, namespace: student-services}
+spec: {type: ClusterIP, selector: {app: library-db}, ports: [{port: 5432, targetPort: 5432}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: payment-db, namespace: student-services}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: payment-db}}
+  template:
+    metadata: {labels: {app: payment-db}}
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:17-alpine
+          env:
+            - {name: POSTGRES_DB, value: payment}
+            - {name: POSTGRES_USER, value: payment}
+            - {name: POSTGRES_PASSWORD, valueFrom: {secretKeyRef: {name: ssp-secrets, key: POSTGRES_PASSWORD}}}
+          volumeMounts: [{name: init, mountPath: /docker-entrypoint-initdb.d/001-init.sql, subPath: init.sql}]
+          readinessProbe: {exec: {command: [pg_isready, -h, 127.0.0.1, -U, payment, -d, payment]}, periodSeconds: 5, timeoutSeconds: 3}
+          livenessProbe: {exec: {command: [pg_isready, -h, 127.0.0.1, -U, payment, -d, payment]}, initialDelaySeconds: 15, periodSeconds: 10, timeoutSeconds: 3}
+      volumes: [{name: init, configMap: {name: payment-db-init}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: payment-db, namespace: student-services}
+spec: {type: ClusterIP, selector: {app: payment-db}, ports: [{port: 5432, targetPort: 5432}]}

@@ -32,7 +32,6 @@
     adminTab: 'users',
     authTab: 'login',
     authNotice: null,
-    resetToken: '',
     renderSeq: 0,
     filters: {
       accommodation: {
@@ -1267,7 +1266,7 @@
     var route = currentRoute();
 
     if (!state.token) {
-      renderAuth(state.authTab === 'register' || state.authTab === 'recover' || state.authTab === 'reset' ? state.authTab : 'login');
+      renderAuth(state.authTab === 'register' ? 'register' : 'login');
       return;
     }
     if (route.view === 'login') {
@@ -1309,13 +1308,6 @@
      Authentication screens (FR1)
      ========================================================================== */
 
-  var DEMO_ACCOUNTS = [
-    { role: 'Administrator', email: 'admin@campus.edu', password: 'Admin123!' },
-    { role: 'Student', email: 'student@campus.edu', password: 'Student123!' },
-    { role: 'Club leader', email: 'leader@campus.edu', password: 'Leader123!' },
-    { role: 'Staff', email: 'staff@campus.edu', password: 'Staff123!' },
-  ];
-
   function authFormHtml(tab) {
     if (tab === 'register') {
       return (
@@ -1326,44 +1318,25 @@
         '<button class="btn btn-primary btn-block" type="submit">Create student account</button></form>'
       );
     }
-    if (tab === 'recover') {
-      return (
-        '<form class="auth-form" data-form="auth-recover">' +
-        '<div class="field"><label for="auth-email">Email address</label><input class="input" id="auth-email" name="email" type="email" autocomplete="email" required /></div>' +
-        '<button class="btn btn-primary btn-block" type="submit">Send recovery token</button></form>'
-      );
-    }
-    if (tab === 'reset') {
-      return (
-        '<form class="auth-form" data-form="auth-reset">' +
-        '<div class="field"><label for="auth-token">Recovery token</label><input class="input" id="auth-token" name="token" required /><p class="field-hint">Use the token shown after requesting recovery.</p></div>' +
-        '<div class="field"><label for="auth-password">New password</label><input class="input" id="auth-password" name="password" type="password" autocomplete="new-password" minlength="8" required /></div>' +
-        '<button class="btn btn-primary btn-block" type="submit">Reset password</button></form>'
-      );
-    }
     return (
       '<form class="auth-form" data-form="auth-login">' +
-      '<div class="field"><label for="auth-email">Email address</label><input class="input" id="auth-email" name="email" type="email" autocomplete="username" value="student@campus.edu" required /></div>' +
-      '<div class="field"><label for="auth-password">Password</label><input class="input" id="auth-password" name="password" type="password" autocomplete="current-password" value="Student123!" required /></div>' +
+      '<div class="field"><label for="auth-email">Email address</label><input class="input" id="auth-email" name="email" type="email" autocomplete="username" placeholder="you@campus.edu" required /></div>' +
+      '<div class="field"><label for="auth-password">Password</label><input class="input" id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required /></div>' +
       '<button class="btn btn-primary btn-block" type="submit">Sign in</button></form>'
     );
   }
 
   function authCopy(tab) {
     if (tab === 'register') return { title: 'Create your account', body: 'Register as a student to access every campus service.' };
-    if (tab === 'recover') return { title: 'Recover password', body: 'We will issue a demo recovery token for your account.' };
-    if (tab === 'reset') return { title: 'Choose a new password', body: 'Enter the recovery token and your new password.' };
     return { title: 'Welcome back', body: 'Sign in to manage housing, transport, clubs, dining and more.' };
   }
 
   function renderAuth(tab) {
-    state.authTab = tab || 'login';
+    state.authTab = tab === 'register' ? 'register' : 'login';
     var copy = authCopy(state.authTab);
     var tabs = [
       { key: 'login', label: 'Sign in' },
       { key: 'register', label: 'Register' },
-      { key: 'recover', label: 'Recover' },
-      { key: 'reset', label: 'Reset' },
     ];
     document.getElementById('app').innerHTML =
       '<main class="auth-page"><section class="auth-brand"><div class="auth-brand-inner">' +
@@ -1403,28 +1376,16 @@
         .join('') +
       '</div>' +
       (state.authNotice
-        ? '<div class="notice notice-warning auth-notice" role="status">' +
-          icon('alert') +
+        ? '<div class="notice notice-' +
+          (state.authNotice.type === 'success' ? 'success' : 'warning') +
+          ' auth-notice" role="status">' +
+          icon(state.authNotice.type === 'success' ? 'check' : 'alert') +
           '<div>' +
           esc(state.authNotice.text) +
           '</div></div>'
         : '') +
       authFormHtml(state.authTab) +
-      '<div class="demo-accounts"><strong>Demo accounts</strong><br />' +
-      DEMO_ACCOUNTS.map(function (account) {
-        return (
-          '<div class="row" style="justify-content:space-between"><span>' +
-          esc(account.role) +
-          '</span><button class="btn btn-sm btn-ghost" type="button" data-action="demo-login" data-email="' +
-          esc(account.email) +
-          '" data-password="' +
-          esc(account.password) +
-          '">' +
-          esc(account.email) +
-          '</button></div>'
-        );
-      }).join('') +
-      '</div><p class="auth-footnote">Passwords are prefilled so you can sign in with one click.</p></div></section></main>';
+      '<p class="auth-footnote">Use your university credentials or register a new student account.</p></div></section></main>';
   }
 
   /* ==========================================================================
@@ -1524,11 +1485,19 @@
             '<div class="form-actions"><button class="btn btn-primary" type="submit">Save changes</button></div></form>'
           : errorPanel(results[0].reason);
 
+        var resetForm = profile
+          ? '<form class="form-grid" data-form="profile-reset-password" data-email="' + esc(profile.email) + '">' +
+            '<div class="field"><label for="profile-new-password">New password</label><input class="input" id="profile-new-password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required /></div>' +
+            '<div class="field"><label for="profile-confirm-password">Confirm new password</label><input class="input" id="profile-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Re-enter new password" required /></div>' +
+            '<div class="form-actions"><button class="btn btn-primary" type="submit">Reset password</button></div></form>'
+          : '';
+
         return (
-          pageHead({ eyebrow: 'My account', title: 'My profile', subtitle: 'Keep your contact details current and review your campus activity.' }) +
+          pageHead({ eyebrow: 'My account', title: 'My profile', subtitle: 'Keep your contact details current, reset your password and review your campus activity.' }) +
           '<div class="grid-wide">' +
           '<div class="stack">' +
           panel('Profile details', form, { subtitle: profile ? profile.email : '' }) +
+          (profile ? panel('Reset password', resetForm, { subtitle: 'Update your account password while signed in' }) : '') +
           panel(
             'Account information',
             '<div class="meta-list">' +
@@ -2918,20 +2887,6 @@
       state.authNotice = null;
       renderAuth(dataset.tab);
     },
-    'demo-login': function (dataset, button) {
-      return withButtonBusy(button, function () {
-        return api('user', '/api/auth/login', {
-          auth: false,
-          method: 'POST',
-          body: { email: dataset.email, password: dataset.password },
-        }).then(function (payload) {
-          saveSession(payload.token, payload.user);
-          state.authNotice = null;
-          location.hash = navHref('dashboard');
-          renderRoute();
-        });
-      }).catch(notifyError);
-    },
     'reset-filter': function (dataset) {
       state.filters = state.filters || {};
       state.filters[dataset.filter] = {};
@@ -3181,6 +3136,7 @@
     'process-refund': 'Refund request processed.',
     'create-announcement': 'Announcement published.',
     'update-semester': 'Semester dates updated.',
+    'profile-reset-password': 'Password updated successfully.',
   };
 
   function formMealBody(data) {
@@ -3227,43 +3183,29 @@
           notifyError(error);
         });
     },
-    'auth-recover': function (data, form) {
-      setFormBusy(form, true, 'Sending…');
-      return api('user', '/api/auth/recover', { auth: false, method: 'POST', body: { email: data.email } })
-        .then(function (payload) {
-          setFormBusy(form, false);
-          formMessage(form, 'Recovery token issued. Use the Reset tab to choose a new password.', 'success');
-          if (payload.resetToken) {
-            var box = document.createElement('div');
-            box.className = 'token-box';
-            box.innerHTML = '<span>Token</span><code>' + esc(payload.resetToken) + '</code>';
-            form.appendChild(box);
-          }
-        })
-        .catch(function (error) {
-          setFormBusy(form, false);
-          formMessage(form, errorText(error), 'error');
-          notifyError(error);
-        });
-    },
-    'auth-reset': function (data, form) {
-      setFormBusy(form, true, 'Resetting…');
-      return api('user', '/api/auth/reset', { auth: false, method: 'POST', body: { token: data.token, password: data.password } })
-        .then(function () {
-          setFormBusy(form, false);
-          toast('Password updated. Please sign in.', 'success');
-          renderAuth('login');
-        })
-        .catch(function (error) {
-          setFormBusy(form, false);
-          formMessage(form, errorText(error), 'error');
-          notifyError(error);
-        });
-    },
     'update-profile': function (data) {
       return api('user', '/api/users/me', { method: 'PATCH', body: { name: data.name, email: data.email } }).then(function (payload) {
         var user = payload.user;
         saveSession(state.token, Object.assign({}, state.user, user));
+      });
+    },
+    'profile-reset-password': function (data, form) {
+      if (data.password !== data.confirmPassword) {
+        return Promise.reject(new Error('Passwords do not match.'));
+      }
+      var email = (state.user && state.user.email) || (form && form.dataset.email);
+      if (!email) {
+        return Promise.reject(new Error('Unable to determine account email.'));
+      }
+      return api('user', '/api/auth/recover', { auth: false, method: 'POST', body: { email: email } }).then(function (payload) {
+        if (!payload || !payload.resetToken) {
+          throw new Error('Could not issue a password reset token.');
+        }
+        return api('user', '/api/auth/reset', {
+          auth: false,
+          method: 'POST',
+          body: { token: payload.resetToken, password: data.password },
+        });
       });
     },
     'book-room': function (data) {
