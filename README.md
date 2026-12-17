@@ -10,6 +10,20 @@ A full-stack student services platform with eight PostgreSQL-backed microservice
 | CI / registry | GitHub Actions, GHCR |
 | PM2 design model | Java 21, JUnit 5, Mockito, JaCoCo |
 
+## Verified CI and AWS deployment
+
+The following successful runs verify commit [`c2099a8`](https://github.com/AdelSobhyy/student-services-platform/commit/c2099a890697a06992c3f4338d0aa60b31ceb0c8):
+
+| Workflow | Verified result | Evidence |
+| --- | --- | --- |
+| Service Tests and Coverage #2 | All eight service test and coverage jobs passed | [Successful run](https://github.com/AdelSobhyy/student-services-platform/actions/runs/50172066031) |
+| PM2 Java quality checks #33 | Java tests, coverage checks and the SonarQube quality gate passed on rerun | [Successful run](https://github.com/AdelSobhyy/student-services-platform/actions/runs/50172065910) |
+| Build test and publish containers #46 | Compose smoke tests, all nine image publications, and AWS EC2 deployment and readiness verification passed | [Successful run](https://github.com/AdelSobhyy/student-services-platform/actions/runs/50172066070) |
+
+The verified AWS deployment targets `ssp-prod` at <http://100.57.184.227>. Web/API access is restricted to the configured team IP, and availability depends on the AWS Academy lab and EC2 instance being running. This is evidence of a successful deployment, not a continuous uptime guarantee. See the [AWS deployment guide](docs/aws-deployment.md) for the production topology and rollback behavior.
+
+These runs verify the application deployment; the separate monitoring overlay and Kubernetes runtime require their own verification.
+
 ## Demo accounts
 
 The user service creates these accounts on first start:
