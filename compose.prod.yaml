@@ -1,0 +1,55 @@
+# Production overrides for AWS EC2, used together with compose.yaml.
+# '!override' replaces the localhost-only port bindings (Compose 2.24.4+).
+services:
+  user-db:
+    restart: unless-stopped
+  user-service:
+    restart: unless-stopped
+    ports: !override
+      - "3001:3000"
+  accommodation-db:
+    restart: unless-stopped
+  accommodation-service:
+    restart: unless-stopped
+    ports: !override
+      - "3002:3000"
+  transport-db:
+    restart: unless-stopped
+  transport-service:
+    restart: unless-stopped
+    ports: !override
+      - "3003:3000"
+  club-db:
+    restart: unless-stopped
+  club-service:
+    restart: unless-stopped
+    ports: !override
+      - "3004:3000"
+  dining-db:
+    restart: unless-stopped
+  dining-service:
+    restart: unless-stopped
+    ports: !override
+      - "3005:3000"
+  communication-db:
+    restart: unless-stopped
+  communication-service:
+    restart: unless-stopped
+    ports: !override
+      - "3006:3000"
+  library-db:
+    restart: unless-stopped
+  library-service:
+    restart: unless-stopped
+    ports: !override
+      - "3007:3000"
+  payment-db:
+    restart: unless-stopped
+  payment-service:
+    restart: unless-stopped
+    ports: !override
+      - "3008:3000"
+  frontend:
+    restart: unless-stopped
+    ports: !override
+      - "80:80"
