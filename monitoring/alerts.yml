@@ -1,0 +1,20 @@
+groups:
+  - name: student-services-alerts
+    rules:
+      - alert: ServiceDown
+        expr: probe_success{job="student-services"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.service }} is unavailable"
+          description: "Readiness probe {{ $labels.instance }} has failed for at least 30 seconds."
+
+      - alert: MonitoringScrapeFailed
+        expr: up{job="student-services"} == 0
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Monitoring data missing for {{ $labels.service }}"
+          description: "Prometheus could not scrape the probe exporter; service availability is unknown."
