@@ -287,7 +287,7 @@ services:
     build: ./frontend
     image: ghcr.io/${GHCR_OWNER:-adelsobhyy}/student-services-platform-frontend:${IMAGE_TAG:-local}
     ports:
-      - "127.0.0.1:8080:80"
+      - "127.0.0.1:${FRONTEND_PORT:-8080}:80"
     depends_on:
       - user-service
       - accommodation-service

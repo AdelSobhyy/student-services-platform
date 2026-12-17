@@ -1575,7 +1575,7 @@
 
       return (
         pageHead({
-          eyebrow: 'FR4–FR7',
+          eyebrow: 'Housing',
           title: 'Accommodation',
           subtitle: 'Compare campus rooms, reserve a stay, manage bookings and review completed visits.',
           actions: isAdmin()
@@ -1718,7 +1718,7 @@
 
       return (
         pageHead({
-          eyebrow: 'FR8–FR10',
+          eyebrow: 'Campus transit',
           title: 'Transport',
           subtitle: 'Find campus routes, check seat availability and manage your bookings.',
           actions: isAdmin() ? '<a class="btn btn-primary btn-sm" href="#/admin/transport">Manage routes</a>' : '',
@@ -1829,7 +1829,7 @@
 
       return (
         pageHead({
-          eyebrow: 'FR11–FR14',
+          eyebrow: 'Student life',
           title: 'Clubs & events',
           subtitle: 'Discover approved clubs, join your favourites and keep up with events.',
           actions: isAdmin() ? '<a class="btn btn-primary btn-sm" href="#/admin/clubs">Review proposals</a>' : '',
@@ -1989,7 +1989,7 @@
 
       return (
         pageHead({
-          eyebrow: 'FR15–FR18',
+          eyebrow: 'Campus dining',
           title: 'Dining',
           subtitle: 'Browse the menu, check ingredients against your dietary needs and order meals.',
           actions: isAdmin() ? '<a class="btn btn-primary btn-sm" href="#/admin/dining">Manage meals</a>' : '',
@@ -2093,7 +2093,7 @@
 
       return (
         pageHead({
-          eyebrow: 'FR23',
+          eyebrow: 'Academic resources',
           title: 'Library',
           subtitle: 'Find printed books and digital resources, reserve a copy and track returns.',
           actions: isAdmin() ? '<a class="btn btn-primary btn-sm" href="#/admin/library">Manage catalogue</a>' : '',
@@ -2183,7 +2183,7 @@
 
       return (
         pageHead({
-          eyebrow: 'FR24',
+          eyebrow: 'Billing',
           title: 'Payments',
           subtitle: 'Pay campus fees, download receipts and request refunds.',
           actions: isAdmin() ? '<a class="btn btn-primary btn-sm" href="#/admin/payments">Review refunds</a>' : '',
@@ -2276,7 +2276,7 @@
       });
 
       return (
-        pageHead({ eyebrow: 'FR19–FR22', title: 'Notifications', subtitle: 'System alerts and semester updates in one inbox.' }) +
+        pageHead({ eyebrow: 'Inbox', title: 'Notifications', subtitle: 'System alerts and semester updates in one inbox.' }) +
         '<div class="grid-wide"><div class="stack">' +
         filterForm('notifications', [{ name: 'unread', label: 'Unread only', type: 'checkbox' }], filters) +
         panelResult(results[0], 'Inbox (' + notifications.length + ')', function () {
@@ -2303,7 +2303,7 @@
         return { __error: error };
       })
       .then(function (payload) {
-        if (payload && payload.__error) return pageHead({ eyebrow: 'FR20', title: 'Support tickets' }) + errorPanel(payload.__error);
+        if (payload && payload.__error) return pageHead({ eyebrow: 'Help desk', title: 'Support tickets' }) + errorPanel(payload.__error);
         var tickets = listOf(payload, 'items');
         var rows = tickets.map(function (ticket) {
           return (
@@ -2313,7 +2313,7 @@
           );
         });
         return (
-          pageHead({ eyebrow: 'FR20', title: 'Support tickets', subtitle: 'Ask for help with any campus service and track the response.' }) +
+          pageHead({ eyebrow: 'Help desk', title: 'Support tickets', subtitle: 'Ask for help with any campus service and track the response.' }) +
           '<div class="grid-wide"><div class="stack">' +
           panel('Tickets (' + tickets.length + ')', table(['Subject', 'Description', 'Status', 'Created', 'Action'], rows), {
             subtitle: isAdmin() ? 'Showing all student tickets' : 'Your submitted tickets',
@@ -2625,7 +2625,7 @@
       });
 
       return (
-        pageHead({ eyebrow: 'FR21', title: 'Analytics & reports', subtitle: 'Cross-service statistics and an exportable club report.' }) +
+        pageHead({ eyebrow: 'Administration', title: 'Analytics & reports', subtitle: 'Cross-service statistics and an exportable club report.' }) +
         '<div class="grid grid-3">' + tiles.map(function (tile) { return '<div class="stat"><div class="stat-value">' + esc(tile[1] === undefined ? '—' : tile[1]) + '</div><div class="stat-label">' + esc(tile[0]) + '</div></div>'; }).join('') + '</div>' +
         panelResult(results[0], 'Cross-service summary', function () { return table(['Service', 'Statistics'], peerRows); }, 'Live data from each service') +
         panel('Club report', reportText
@@ -2643,7 +2643,7 @@
       var semester = semesterParts(results[0].status === 'fulfilled' ? results[0].value : null);
       var announcements = results[1].status === 'fulfilled' ? listOf(results[1].value, 'items') : [];
       return (
-        pageHead({ eyebrow: 'FR22', title: 'Settings', subtitle: 'Semester dates and campus announcements.' }) +
+        pageHead({ eyebrow: 'Campus info', title: 'Settings', subtitle: 'Semester dates and campus announcements.' }) +
         '<div class="grid-wide"><div class="stack">' +
         panelResult(results[1], 'Announcements (' + announcements.length + ')', function () {
           return announcements.length ? '<div class="stack-sm">' + announcements.map(function (item) {
