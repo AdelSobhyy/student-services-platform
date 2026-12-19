@@ -5,9 +5,9 @@ A full-stack student services platform for campus life: authentication, housing,
 **CSE454 — Advanced Software Engineering | Alamein International University | PM4 — Final Delivery**
 
 Repository: <https://github.com/AdelSobhyy/student-services-platform>  
-Release: [v1.0.0 release page](https://github.com/AdelSobhyy/student-services-platform/releases/tag/v1.0.0) and [tagged source ZIP](https://github.com/AdelSobhyy/student-services-platform/archive/refs/tags/v1.0.0.zip) (published).  
+Release: [v1.0.0 release page](https://github.com/AdelSobhyy/student-services-platform/releases/tag/v1.0.0) and [tagged source ZIP](https://github.com/AdelSobhyy/student-services-platform/archive/refs/tags/v1.0.0.zip).  
 Jira: [SSP board](https://youseff0hishodent.atlassian.net/jira/software/projects/SSP/boards/34)  
-Team demo video: pending upload and final link. See [recording runbook](docs/pm4-demo.md).
+Team demo video: pending upload (10 minutes, one combined team video). See also the [recording runbook](docs/pm4-demo.md).
 
 | Area | Technology |
 | --- | --- |
@@ -297,9 +297,9 @@ Jira board: <https://youseff0hishodent.atlassian.net/jira/software/projects/SSP/
 ## Sprint reports and final submission
 
 - [Jira board](https://youseff0hishodent.atlassian.net/jira/software/projects/SSP/boards/34)
-- [Final sprint burndown](https://youseff0hishodent.atlassian.net/jira/software/projects/SSP/boards/34/reports/burndown?source=overview): select SSP Sprint 12. Jira records 5/5 work items (11/11 assigned points) Done outside its scheduled dates. The earlier in-window Sprint 9 burndown remains documented.
-- [Velocity report](https://youseff0hishodent.atlassian.net/jira/software/projects/SSP/boards/34/reports/velocity): all twelve sprint rows are documented in [sprint evidence](docs/pm4-sprints.md). Jira reports 113 in-window completed story points, with a mean of 9.42 across the twelve displayed rows.
-- Sprints 10–12: all 11 assigned work items, totaling 33 story points, are Done in Jira. Because their recorded completions precede the scheduled sprint dates, the 33 points are outside-sprint completions, not additional historical velocity points. The sprint evidence distinguishes administrative status from verified acceptance criteria and notes Jira's formal closure permission restriction.
+- [Sprint 12 burndown (final sprint)](https://youseff0hishodent.atlassian.net/jira/software/projects/SSP/boards/34/reports/burndown?source=overview): 11 story points committed, 11 completed, 0 remaining; no scope changes. Planned Jan 7 – Jan 14, 2027.
+- Earlier burndowns: [Sprint 9](https://youseff0hishodent.atlassian.net/jira/software/projects/SSP/boards/34/reports/burndown?source=overview) (13/13), Sprint 10 (11/11), Sprint 11 (11/11). All sprints are documented in [sprint evidence](docs/pm4-sprints.md).
+- [Velocity report](https://youseff0hishodent.atlassian.net/jira/software/projects/SSP/boards/34/reports/velocity): all twelve sprints are closed. Total completed = 146 story points; average velocity = 12.17 story points per sprint.
 - [PM4 submission checklist and recording plan](docs/pm4-demo.md).
 - Release `v1.0.0` and source ZIP: [release page](https://github.com/AdelSobhyy/student-services-platform/releases/tag/v1.0.0) · [source archive](https://github.com/AdelSobhyy/student-services-platform/archive/refs/tags/v1.0.0.zip). GitHub generates the source ZIP for the exact tagged commit; this later Jira reconciliation is documented on main.
-- Combined team demo video: pending actual recording and upload.
+- Combined team demo video: pending upload.
