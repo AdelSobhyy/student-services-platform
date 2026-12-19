@@ -5,7 +5,7 @@ A full-stack student services platform for campus life: authentication, housing,
 **CSE454 — Advanced Software Engineering | Alamein International University | PM4 — Final Delivery**
 
 Repository: <https://github.com/AdelSobhyy/student-services-platform>  
-Release: [GitHub releases](https://github.com/AdelSobhyy/student-services-platform/releases) (publish `v1.0.0` only after final acceptance).  
+Release: [v1.0.0 release page](https://github.com/AdelSobhyy/student-services-platform/releases/tag/v1.0.0) and [tagged source ZIP](https://github.com/AdelSobhyy/student-services-platform/archive/refs/tags/v1.0.0.zip) (available once published).  
 Jira: [SSP board](https://youseff0hishodent.atlassian.net/jira/software/projects/SSP/boards/34)  
 Team demo video: pending upload and final link. See [recording runbook](docs/pm4-demo.md).
 
@@ -35,7 +35,9 @@ These runs verify the application deployment; the separate monitoring overlay an
 
 ### Latest baseline verification
 
-The following workflows also succeeded for baseline commit [`dc0da97`](https://github.com/AdelSobhyy/student-services-platform/commit/dc0da977e97507c199bc522ed25ca82e34128662): [Node service tests](https://github.com/AdelSobhyy/student-services-platform/actions/runs/50179033201), [Java quality gate](https://github.com/AdelSobhyy/student-services-platform/actions/runs/50179033011), [container build/publish and EC2 deployment](https://github.com/AdelSobhyy/student-services-platform/actions/runs/50179032984). These are historical results, not a claim that the final PM4 pipeline or current instance has already been verified.
+The following workflows also succeeded for baseline commit [`dc0da97`](https://github.com/AdelSobhyy/student-services-platform/commit/dc0da977e97507c199bc522ed25ca82e34128662): [Node service tests](https://github.com/AdelSobhyy/student-services-platform/actions/runs/50179033201), [Java quality gate](https://github.com/AdelSobhyy/student-services-platform/actions/runs/50179033011), [container build/publish and EC2 deployment](https://github.com/AdelSobhyy/student-services-platform/actions/runs/50179032984). These are historical results, not a current uptime guarantee.
+
+The integrated PM4 pipeline succeeded on branch commit [`a698ea1`](https://github.com/AdelSobhyy/student-services-platform/commit/a698ea14809a4c2f4293b9c97487939eaab11bbe): [branch CI](https://github.com/AdelSobhyy/student-services-platform/actions/runs/50519561731) and [PR CI](https://github.com/AdelSobhyy/student-services-platform/actions/runs/50519576693). Both runs passed eight service-test jobs, the Compose smoke test and the Java/SonarQube checks; image publication and EC2 deployment were intentionally skipped outside main. Production environment configuration was verified on December 19, 2026: required reviewers enabled for all six team members and deployment restricted to main. The Kustomize overlay rendered successfully (17 Deployments, 17 Services, 10 ConfigMaps, 1 Namespace, 1 Secret); runtime Kubernetes/monitoring recording remains separate.
 
 ## Demo accounts
 
@@ -108,7 +110,7 @@ Use the same project name and Compose files for subsequent `ps`, `logs`, `stop` 
 
 ## Kubernetes (Minikube)
 
-Install Minikube and kubectl, start the cluster, build the nine local images and apply the root Kustomize overlay using the full commands in [k8s/README.md](k8s/README.md). The frontend is the only externally exposed NodePort; Nginx proxies API paths to internal ClusterIP services. Each database is backed by a persistent volume. Follow that guide for scaling, rolling update and rollback; do not use demo credentials outside your isolated local cluster.
+Install Minikube and kubectl, start the cluster, build the nine local images and apply the root Kustomize overlay using the full commands in [k8s/README.md](k8s/README.md). The frontend is the only externally exposed NodePort; Nginx proxies API paths to internal ClusterIP services. The Minikube database Deployments do not define persistent volume claims, so database data is not guaranteed to survive database-pod replacement; the Compose setup retains database data in named volumes. Follow that guide for scaling, rolling update and rollback; do not use demo credentials outside your isolated local cluster.
 
 ## Folder structure
 
@@ -158,6 +160,8 @@ Jenkinsfile             Alternative Java quality pipeline
 The exact endpoint contract is in [docs/service-api.md](docs/service-api.md).
 
 ## Architecture
+
+The following shows Kubernetes routing; under Docker Compose the browser accesses the exposed backend API ports directly.
 
 ```mermaid
 flowchart TB
@@ -297,5 +301,5 @@ Jira board: <https://youseff0hishodent.atlassian.net/jira/software/projects/SSP/
 - [Velocity report](https://youseff0hishodent.atlassian.net/jira/software/projects/SSP/boards/34/reports/velocity): all nine completed sprints and three unstarted sprints are documented in [sprint evidence](docs/pm4-sprints.md). The completed-sprint average is 12.56 story points.
 - Sprints 10–12 have each been planned at 11 points but were not started as of Dec 19, 2026. Their burndown and historical velocity are not yet available; the planned final sprint (12) cannot be presented as completed.
 - [PM4 submission checklist and recording plan](docs/pm4-demo.md).
-- Release `v1.0.0` and source ZIP: pending final acceptance and tag creation. GitHub generates the source ZIP for the exact tagged commit.
+- Release `v1.0.0` and source ZIP: [release page](https://github.com/AdelSobhyy/student-services-platform/releases/tag/v1.0.0) · [source archive](https://github.com/AdelSobhyy/student-services-platform/archive/refs/tags/v1.0.0.zip). GitHub generates the source ZIP for the exact tagged commit.
 - Combined team demo video: pending actual recording and upload.

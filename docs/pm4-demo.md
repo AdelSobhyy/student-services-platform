@@ -7,7 +7,7 @@ CSE454 Advanced Software Engineering, Project Milestone 4. Submit one combined v
 - Confirm the final commit/PR is reviewed, the full integrated GitHub Actions workflow is green on its branch, and the production environment's required reviewer is configured (Settings → Environments → production). Use a reviewer who is allowed to approve the deployment.
 - Confirm the existing AWS EC2 instance is running, its public address matches EC2_HOST, and the team IP and SSH access remain correctly restricted. Do not expose production credentials, GitHub secrets, access keys, or actual personal records in the video.
 - Use demo accounts and seed data on localhost. Start Compose with monitoring and confirm that all eight services are ready.
-- Start Minikube, build the nine images and apply the root Kustomize overlay using [Kubernetes instructions](../k8s/README.md). Have v2 of user-service built before the rolling update. Check that all deployments are Ready and database PVCs are Bound.
+- Start Minikube, build the nine images and apply the root Kustomize overlay using [Kubernetes instructions](../k8s/README.md). Have v2 of user-service built before the rolling update. Check that all deployments are Ready. The Minikube demo does not define database PVCs; its database pods should not be restarted for this recording.
 - Prepare GitHub Actions, GHCR, browser application, Grafana, Prometheus, Kubernetes terminal and code editor in separate tabs. Record the new commit and pipeline in chronological order; cut long wait times (do not substitute a different commit's run). For the final team video, keep actual evidence visible and trim pauses.
 - Record only successful, observed demonstrations. If a failure occurs, diagnose, then retry and record the genuine result.
 
@@ -51,7 +51,7 @@ CSE454 Advanced Software Engineering, Project Milestone 4. Submit one combined v
 From the repository root, after startup using the Kubernetes guide:
 
 ```powershell
-kubectl get deployments,pods,services,pvc -n student-services
+kubectl get deployments,pods,services -n student-services
 kubectl scale deployment user-service --replicas=3 -n student-services
 kubectl rollout status deployment/user-service -n student-services --timeout=180s
 kubectl get pods -l app=user-service -n student-services
@@ -78,9 +78,9 @@ Open http://localhost:3000/d/ssp-pm3-monitoring (Grafana) and http://localhost:9
 
 ## Final release and Canvas checklist
 
-- [ ] Complete final README including verified sprint reports and the actual team video link.
+- [ ] Complete final README including verified sprint reports and the actual team video link (the released code may precede the recording; add the video link to main immediately after upload).
 - [ ] Verify full CI/CD on final main commit, including approval and live readiness.
 - [ ] Verify Kubernetes scaling, rolling update and rollback, and monitoring dashboard.
-- [ ] Create GitHub release tagged `v1.0.0` at the final verified main commit. Download GitHub's generated **Source code (zip)** archive from the release. Do not tag an unreviewed or unverified branch.
-- [ ] Upload the combined team video (≤10 min) with access for the teaching team. Insert the actual URL in README before tagging.
+- [ ] Create GitHub release tagged `v1.0.0` at the verified main commit. Download GitHub's generated **Source code (zip)** archive from the release. Do not tag an unreviewed or unverified branch. A released source ZIP remains fixed; if the teaching team requires the video link inside that archive too, coordinate a new verified release rather than silently moving the tag.
+- [ ] Upload the combined team video (≤10 min) with access for the teaching team. Insert the actual URL in README; include it separately on Canvas.
 - [ ] Every member submits the same video link, repository link, and exact release source ZIP on Canvas.

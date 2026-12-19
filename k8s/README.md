@@ -16,9 +16,11 @@ minikube image build -t ssp-library:v1 services/library-service
 minikube image build -t ssp-payment:v1 services/payment-service
 minikube image build -t ssp-frontend:v1 frontend
 kubectl apply -k .
-kubectl get deployments,pods,services,pvc -n student-services
+kubectl get deployments,pods,services -n student-services
 minikube service frontend -n student-services --url
 ```
+
+Database Deployments are intended for this isolated demo and do not define PersistentVolumeClaims. Database data is not guaranteed to survive database pod replacement; Compose uses named database volumes.
 
 The manifests use only the frontend NodePort (`30080`). Its Nginx config
 proxies `/services/<name>/...` to the matching internal ClusterIP service.
