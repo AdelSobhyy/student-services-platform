@@ -12,6 +12,13 @@ concurrency:
   # Never cancel a run on main/develop: it could interrupt a deployment.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  service-tests:
+    name: Service tests and coverage
+    uses: ./.github/workflows/tests.yml
+  java-quality:
+    name: Java and SonarQube quality gate
+    uses: ./.github/workflows/ci.yml
+    secrets: inherit
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -33,7 +40,7 @@ jobs:
         if: always()
         run: docker compose down
   publish:
-    needs: verify
+    needs: [verify, service-tests, java-quality]
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
     runs-on: ubuntu-latest
     timeout-minutes: 20

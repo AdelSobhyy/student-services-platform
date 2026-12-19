@@ -96,7 +96,9 @@ The frontend uses `nginx:1.27-alpine` and is intentionally build-free.
 - validates Compose;
 - builds and starts all services and databases;
 - runs the end-to-end smoke test;
-- publishes nine images (eight services + frontend) on successful `main`/`develop` runs.
+- calls `tests.yml` (eight service suites and HTML coverage) and `ci.yml` (Java build, JUnit/Mockito, coverage and SonarQube);
+- publishes nine images (eight services + frontend) on successful `main`/`develop` runs only after all three prerequisite jobs succeed;
+- deploys the exact commit SHA on `main` through the production environment (configure required reviewers).
 
 Images follow:
 
@@ -113,7 +115,7 @@ ghcr.io/<owner>/student-services-platform-frontend:<commit-sha>
 
 | Concern | GitHub Actions (`.github/workflows/ci.yml`) | Jenkins (`Jenkinsfile`) |
 | --- | --- | --- |
-| Trigger | Push/PR to `pm2-devops`, `main`, `develop`, plus manual | Whatever the Jenkins job is configured to listen to |
+| Trigger | Reusable workflow called by `containers.yml`, push/PR to `pm2-devops`, plus manual | Whatever the Jenkins job is configured to listen to |
 | Environment | `ubuntu-latest`, Temurin JDK 21, Maven cache | Any agent with JDK 21 and Maven on `PATH` |
 | Build | `mvn clean verify` (JUnit, Mockito, JaCoCo `check`) | Same command |
 | Test reports | Uploaded as `pm2-java-reports` artifact | Published with the `junit` step |
@@ -121,7 +123,7 @@ ghcr.io/<owner>/student-services-platform-frontend:<commit-sha>
 | Sonar credentials | `vars.SONAR_HOST_URL` / `secrets.SONAR_TOKEN` | `SONAR_HOST_URL` env / `pm2-sonar-token` credential |
 | Sonar gate | `quality-gate.sh` or temporary-container fallback | Same scripts and thresholds |
 | Gate evidence | `pm2-sonarqube-gate` artifact | Archived workspace artifact |
-| Scope | Java model only; the separate `containers.yml` builds, smoke-tests and publishes images | Java model only; container smoke/publish stays in GitHub Actions |
+| Scope | Java model only; the separate `containers.yml` builds, smoke-tests and publishes images | Java model only; container smoke/publish stays in GitHub Actions and gates publishing on Java quality |
 
 The two pipelines therefore give equivalent Java quality evidence. The deliberate difference is that image build, Compose smoke and GHCR publishing remain GitHub Actions-only.
 

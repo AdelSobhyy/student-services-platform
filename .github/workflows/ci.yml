@@ -1,10 +1,11 @@
 name: PM2 Java quality checks
 on:
   push:
-    branches: [pm2-devops, main, develop]
+    branches: [pm2-devops]
   pull_request:
-    branches: [pm2-devops, main, develop]
+    branches: [pm2-devops]
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read

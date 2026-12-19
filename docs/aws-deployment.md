@@ -1,9 +1,11 @@
 # AWS EC2 deployment (PM3, section 6)
 
 ## Flow
-push to `main` -> build, start and smoke-test with Compose -> publish images to GHCR (tagged with the commit SHA)
+push to `main` -> build, start and smoke-test with Compose + Node tests/coverage + Java tests/SonarQube quality gate -> publish images to GHCR (tagged with the commit SHA)
 -> **wait for manual approval** (`production` environment) -> deploy to EC2 over SSH -> readiness checks
 -> automatic rollback to the last successful tag on failure.
+
+The `production` environment must actually have required reviewers enabled in GitHub Settings → Environments before the final demo. A workflow YAML environment reference alone does not guarantee manual approval. Check the reviewer setting and capture the waiting-for-review screen before approving the recorded deployment.
 
 ## Infrastructure
 One Ubuntu 24.04 EC2 instance running Docker Compose: a frontend (port 80), eight services (ports 3001-3008)
