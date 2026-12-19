@@ -16,20 +16,26 @@ minikube image build -t ssp-library:v1 services/library-service
 minikube image build -t ssp-payment:v1 services/payment-service
 minikube image build -t ssp-frontend:v1 frontend
 kubectl apply -k .
-kubectl get all,cm,secret -n student-services
+kubectl get deployments,pods,services,pvc -n student-services
 minikube service frontend -n student-services --url
 ```
 
 The manifests use only the frontend NodePort (`30080`). Its Nginx config
 proxies `/services/<name>/...` to the matching internal ClusterIP service.
 
-Scale and demonstrate deployment history with:
+Scale and demonstrate deployment history with the following commands. First make sure all deployments are ready (`kubectl get deployments -n student-services`). Build the v2 image in Minikube before updating; use a verified revision if demonstrating a functional code change. Rebuilding unchanged code under v2 demonstrates only a tag-based rollout, not a new feature.
 
 ```powershell
 kubectl scale deployment user-service --replicas=3 -n student-services
+kubectl rollout status deployment/user-service -n student-services --timeout=180s
 kubectl get pods,endpoints -n student-services
+minikube image build -t ssp-user:v2 services/user-service
 kubectl set image deployment/user-service user-service=ssp-user:v2 -n student-services
 kubectl rollout status deployment/user-service -n student-services
 kubectl rollout history deployment/user-service -n student-services
 kubectl rollout undo deployment/user-service -n student-services
+kubectl rollout status deployment/user-service -n student-services --timeout=180s
+kubectl get deployment user-service -n student-services -o jsonpath='{.spec.template.spec.containers[0].image}'
+kubectl scale deployment user-service --replicas=1 -n student-services
+kubectl rollout status deployment/user-service -n student-services --timeout=180s
 ```
