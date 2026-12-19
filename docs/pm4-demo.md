@@ -1,6 +1,6 @@
 # PM4 — combined team demo and submission runbook
 
-CSE454 Advanced Software Engineering, Project Milestone 4. Submit one combined video of **10 minutes maximum** with all six team members speaking, the working features and code, recorded CI/CD, Kubernetes scaling/rollout/rollback, and monitoring. This is a recording plan, not a claim that the footage exists.
+CSE454 Advanced Software Engineering, Project Milestone 4. Submit one combined video of **10 minutes maximum** with all six team members speaking, the working features and code, recorded CI/CD, Kubernetes scaling/rollout/rollback, and monitoring. The team-supplied video is available at [Watch the PM4 team demo (OneDrive)](https://aiuedueg-my.sharepoint.com/:v:/g/personal/adel_abdelhamid_2024_aiu_edu_eg/IQCkY9WW--NOS61cf5zEU3r0AVk85ig-1cLEZUbx_AAFKN4?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=14Oo0Y). The runbook below remains the recording plan; video content, duration and teaching-team viewing access have not been independently verified.
 
 ## Pre-recording checklist
 
@@ -78,9 +78,10 @@ Open http://localhost:3000/d/ssp-pm3-monitoring (Grafana) and http://localhost:9
 
 ## Final release and Canvas checklist
 
-- [ ] Complete final README including verified sprint reports and the actual team video link (the released code may precede the recording; add the video link to main immediately after upload).
+- [x] Add the team-supplied demo video link to the final README, alongside the sprint reports.
 - [ ] Verify full CI/CD on final main commit, including approval and live readiness.
 - [ ] Verify Kubernetes scaling, rolling update and rollback, and monitoring dashboard.
 - [ ] Create GitHub release tagged `v1.0.0` at the verified main commit. Download GitHub's generated **Source code (zip)** archive from the release. Do not tag an unreviewed or unverified branch. A released source ZIP remains fixed; if the teaching team requires the video link inside that archive too, coordinate a new verified release rather than silently moving the tag.
-- [ ] Upload the combined team video (≤10 min) with access for the teaching team. Insert the actual URL in README; include it separately on Canvas.
+- [x] Record the supplied OneDrive demo link: [Watch the PM4 team demo (OneDrive)](https://aiuedueg-my.sharepoint.com/:v:/g/personal/adel_abdelhamid_2024_aiu_edu_eg/IQCkY9WW--NOS61cf5zEU3r0AVk85ig-1cLEZUbx_AAFKN4?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=14Oo0Y).
+- [ ] Confirm video duration is ≤10 minutes and the teaching team has viewing access; include the same link on Canvas.
 - [ ] Every member submits the same video link, repository link, and exact release source ZIP on Canvas.

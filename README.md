@@ -6,7 +6,7 @@ A full-stack student services platform for campus life: authentication, housing,
 
 Repository: <https://github.com/AdelSobhyy/student-services-platform>  
 Release: [v1.0.0 release page](https://github.com/AdelSobhyy/student-services-platform/releases/tag/v1.0.0) and [tagged source ZIP](https://github.com/AdelSobhyy/student-services-platform/archive/refs/tags/v1.0.0.zip).  
-Team demo video: pending upload (10 minutes, one combined team video). See also the [recording runbook](docs/pm4-demo.md).
+Team demo video: [Watch the PM4 team demo (OneDrive)](https://aiuedueg-my.sharepoint.com/:v:/g/personal/adel_abdelhamid_2024_aiu_edu_eg/IQCkY9WW--NOS61cf5zEU3r0AVk85ig-1cLEZUbx_AAFKN4?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=14Oo0Y). See also the [recording runbook](docs/pm4-demo.md).
 
 | Area | Technology |
 | --- | --- |
@@ -301,4 +301,4 @@ Jira board: <https://youseff0hishodent.atlassian.net/jira/software/projects/SSP/
 - [Velocity report](https://youseff0hishodent.atlassian.net/jira/software/projects/SSP/boards/34/reports/velocity): all twelve sprints are closed. Total completed = 146 story points; average velocity = 12.17 story points per sprint.
 - [PM4 submission checklist and recording plan](docs/pm4-demo.md).
 - Release `v1.0.0` and source ZIP: [release page](https://github.com/AdelSobhyy/student-services-platform/releases/tag/v1.0.0) · [source archive](https://github.com/AdelSobhyy/student-services-platform/archive/refs/tags/v1.0.0.zip). GitHub generates the source ZIP for the exact tagged commit; this later Jira reconciliation is documented on main.
-- Combined team demo video: pending upload.
+- Combined team demo video: [Watch the PM4 team demo (OneDrive)](https://aiuedueg-my.sharepoint.com/:v:/g/personal/adel_abdelhamid_2024_aiu_edu_eg/IQCkY9WW--NOS61cf5zEU3r0AVk85ig-1cLEZUbx_AAFKN4?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=14Oo0Y).
