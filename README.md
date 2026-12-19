@@ -6,7 +6,6 @@ A full-stack student services platform for campus life: authentication, housing,
 
 Repository: <https://github.com/AdelSobhyy/student-services-platform>  
 Release: [v1.0.0 release page](https://github.com/AdelSobhyy/student-services-platform/releases/tag/v1.0.0) and [tagged source ZIP](https://github.com/AdelSobhyy/student-services-platform/archive/refs/tags/v1.0.0.zip).  
-Jira: [Jira]((https://youseff0hishodent.atlassian.net/jira/software/projects/SSP/summary))  
 Team demo video: pending upload (10 minutes, one combined team video). See also the [recording runbook](docs/pm4-demo.md).
 
 | Area | Technology |
